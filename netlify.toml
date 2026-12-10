@@ -11,3 +11,22 @@
   for = "/pdf/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Deze site is opgegaan in staaf.nl. Alles gaat daarheen.
+# Betaal-webhooks van lopende bestellingen blijven hier werken.
+[[redirects]]
+  from = "/.netlify/*"
+  to = "/.netlify/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/pdf/*"
+  to = "https://www.staaf.nl/pdf/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://www.staaf.nl/toen-we-daar-zo-zaten"
+  status = 301
+  force = true
